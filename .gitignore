@@ -1,0 +1,43 @@
+# === 敏感文件（含密码/密钥） ===
+config.yaml
+vps_网站.txt
+记录.txt
+.sftp_deleted
+.sftp_uploaded
+
+# === Claude Code 配置 ===
+.claude/
+
+# === node_modules ===
+node_modules/
+**/node_modules/
+
+# === 上传/存储文件（数据库、用户文件） ===
+note/server/storage/
+note/server/data/
+
+# === 临时/测试文件 ===
+测试pptvs/
+skills/
+harmony_exp8/
+
+# === 系统文件 ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# === 环境变量（如有） ===
+.env
+.env.local
+.env.*.local
+
+# === 打包产物 ===
+*.zip
+*.tar.gz
+
+# === IDE ===
+.idea/
+.vscode/
+*.code-workspace

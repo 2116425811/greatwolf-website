@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品与项目</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/showcase.css">
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer" aria-hidden="true">
+    <div class="bg-orbit" aria-hidden="true"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="site-header reveal">
+      <p class="eyebrow">Portfolio</p>
+      <p class="watermark" aria-hidden="true">Index</p>
+      <h1 class="site-title">精选 <span>作品</span></h1>
+      <p class="lede">独立子站与实验项目入口。项目区会自动横向轮播，悬停或操作时会暂停；链接就绪后，点击卡片即可前往对应子站。</p>
+      <div class="divider" aria-hidden="true"></div>
+    </header>
+
+    <div class="ticker reveal reveal-delay-1" aria-hidden="true">
+      <div class="ticker__inner">
+        <div class="ticker__track">
+          <span>Typography</span><span>Motion</span><span>Spatial</span><span>Silence</span><span>Material</span><span>Rhythm</span>
+          <span>Typography</span><span>Motion</span><span>Spatial</span><span>Silence</span><span>Material</span><span>Rhythm</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="prologue reveal reveal-delay-2" aria-label="引言">
+      <blockquote class="prologue__quote">
+        <p>好的索引页像展厅的地面——不喧哗，却让每一件作品都有落点。</p>
+      </blockquote>
+      <div class="prologue__meta">
+        <div class="prologue__cell">
+          <span class="prologue__label">更新</span>
+          <span class="prologue__value">2026</span>
+        </div>
+        <div class="prologue__cell">
+          <span class="prologue__label">形态</span>
+          <span class="prologue__value">子站集群</span>
+        </div>
+        <div class="prologue__cell">
+          <span class="prologue__label">气质</span>
+          <span class="prologue__value">克制 · 留白</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" aria-labelledby="projectsHeading">
+      <div class="projects-section__bar reveal">
+        <div class="projects-section__titles">
+          <h2 id="projectsHeading" class="projects-heading">项目陈列</h2>
+          <p class="projects-hint">自动轮播 · 光标移入项目区并悬停、滚轮或键盘聚焦时暂停 · 亦可左右滑动</p>
+        </div>
+        <div class="slider-nav" role="group" aria-label="项目滑动控制">
+          <button type="button" class="slider-nav__btn" id="sliderPrev" aria-label="上一项">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="slider-nav__btn" id="sliderNext" aria-label="下一项">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="projects-bleed reveal reveal-delay-1">
+        <div class="projects-scroller" id="projectScroller" tabindex="0">
+          <div class="projects-track">
+            <!--
+              子站：改 href、去掉 is-placeholder、换 <img> 封面（见首张卡片内注释）
+            -->
+            <a class="project-card" href="https://show.greatwolf.me" aria-label="项目一：Show（show.greatwolf.me）">
+              <div class="project-visual">
+                <span class="project-shine" aria-hidden="true"></span>
+                <img src="resource/pachong.png" alt="Show 子站项目封面" width="800" height="600" loading="lazy">
+              </div>
+              <div class="project-body">
+                <p class="project-meta">01 — Web</p>
+                <h3 class="project-name">视频爬取</h3>
+                <p class="project-desc">循网而行，数尽万千。</p>
+                <p class="project-cta">
+                  进入站点
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </p>
+              </div>
+            </a>
+
+            <a class="project-card" href="https://note.greatwolf.me" aria-label="项目二书摘">
+              <div class="project-visual">
+                <span class="project-shine" aria-hidden="true"></span>
+                <img src="resource/文笔随记.jpg" alt="书摘随记子站封面" width="800" height="600" loading="lazy">
+              </div>
+              <div class="project-body">
+                <p class="project-meta">02 — Product</p>
+                <h3 class="project-name">书摘随记</h3>
+                <p class="project-desc">留白与排版可随你的品牌微调，建议配 4:3 或 16:9 封面图。</p>
+                <p class="project-cta">
+                  进入站点
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </p>
+              </div>
+            </a>
+
+            <a class="project-card is-placeholder" href="#" aria-label="项目三（链接待定）">
+              <div class="project-visual project-visual--gradient project-visual--g3">
+                <span class="project-shine" aria-hidden="true"></span>
+              </div>
+              <div class="project-body">
+                <p class="project-meta">03 — Lab</p>
+                <h3 class="project-name">项目名称三</h3>
+                <p class="project-desc">实验、文档站或小型工具页，统一由此页作为门面索引。</p>
+                <span class="badge-soon">子站链接待定</span>
+                <p class="project-cta">
+                  进入站点
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </p>
+              </div>
+            </a>
+
+            <a class="project-card is-placeholder" href="#" aria-label="项目四（链接待定）">
+              <div class="project-visual project-visual--gradient project-visual--g4">
+                <span class="project-shine" aria-hidden="true"></span>
+              </div>
+              <div class="project-body">
+                <p class="project-meta">04 — Archive</p>
+                <h3 class="project-name">项目名称四</h3>
+                <p class="project-desc">可复制卡片块增减项目；轨道会自动延展，滑动节奏不变。</p>
+                <span class="badge-soon">子站链接待定</span>
+                <p class="project-cta">
+                  进入站点
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="projects-edge projects-edge--left" aria-hidden="true"></div>
+        <div class="projects-edge projects-edge--right" aria-hidden="true"></div>
+      </div>
+
+      <div class="scroll-progress reveal" aria-hidden="true">
+        <span class="scroll-progress__fill" id="scrollProgressFill"></span>
+      </div>
+    </section>
+
+    <!-- 页底信息位：按需改写文案、补全链接 -->
+    <section class="info-strip reveal" aria-labelledby="infoStripHeading">
+      <h2 id="infoStripHeading" class="info-strip__heading">信息与联系</h2>
+      <div class="info-strip__grid">
+        <div class="info-slot">
+          <h3 class="info-slot__label">联系</h3>
+          <p class="info-slot__value info-slot__value--empty">待填写：邮箱、表单或即时联系方式</p>
+        </div>
+        <div class="info-slot">
+          <h3 class="info-slot__label">外链与社交</h3>
+          <p class="info-slot__value info-slot__value--empty">待填写：GitHub、Behance、微博等链接列表</p>
+        </div>
+        <div class="info-slot">
+          <h3 class="info-slot__label">说明与致谢</h3>
+          <p class="info-slot__value info-slot__value--empty">待填写：版权声明、素材来源、合作鸣谢</p>
+        </div>
+        <div class="info-slot">
+          <h3 class="info-slot__label">备案与条款</h3>
+          <p class="info-slot__value info-slot__value--empty">待填写：ICP 备案号、隐私政策或服务条款链接</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer reveal">
+      <p>© 作品展示 · 静水深流</p>
+    </footer>
+  </div>
+  <script src="js/portfolio.js"></script>
+</body>
+</html>

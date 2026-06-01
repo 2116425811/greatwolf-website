@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人简介</title>
+  <style>
+    /* reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { text-decoration: none; color: inherit; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: #f3f0eb;
+      color: #1c1917;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* --- background decorations --- */
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-deco .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+    }
+
+    .bg-deco .blob-1 {
+      width: 400px; height: 400px;
+      background: #d9b99b;
+      top: -120px; right: -80px;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+
+    .bg-deco .blob-2 {
+      width: 320px; height: 320px;
+      background: #b8c5d6;
+      bottom: -100px; left: -60px;
+      animation: floatBlob 22s ease-in-out infinite alternate-reverse;
+    }
+
+    .bg-deco .blob-3 {
+      width: 200px; height: 200px;
+      background: #c4b5a5;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: floatBlob 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(30px, -40px) scale(1.08); }
+      66%  { transform: translate(-20px, 20px) scale(0.92); }
+      100% { transform: translate(40px, 30px) scale(1.05); }
+    }
+
+    /* dotted grid overlay */
+    .bg-deco .grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #d6d3d1 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.25;
+    }
+
+    /* floating circles */
+    .bg-deco .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid #d6d3d1;
+      opacity: 0.2;
+    }
+    .bg-deco .ring-1 {
+      width: 180px; height: 180px;
+      top: 15%; left: 8%;
+      animation: floatRing 20s linear infinite;
+    }
+    .bg-deco .ring-2 {
+      width: 120px; height: 120px;
+      bottom: 20%; right: 10%;
+      animation: floatRing 25s linear infinite reverse;
+    }
+    .bg-deco .ring-3 {
+      width: 70px; height: 70px;
+      top: 60%; left: 5%;
+      animation: floatRing 15s linear infinite;
+    }
+
+    @keyframes floatRing {
+      0%   { transform: rotate(0deg) translate(10px) rotate(0deg); }
+      100% { transform: rotate(360deg) translate(10px) rotate(-360deg); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 32px;
+      padding: 3rem 2.5rem 2.5rem;
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.04),
+        0 8px 24px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.04),
+        0 16px 40px rgba(0,0,0,0.1);
+    }
+
+    .card {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 32px;
+      padding: 3rem 2.5rem 2.5rem;
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.04),
+        0 8px 24px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* --- avatar --- */
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e7e5e4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #a8a29e;
+      border: 2px dashed #d6d3d1;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .avatar-placeholder {
+      font-size: 0.75rem;
+      text-align: center;
+      line-height: 1.4;
+      color: #a8a29e;
+      user-select: none;
+    }
+
+    /* --- header --- */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+    .title {
+      font-size: 0.875rem;
+      color: #78716c;
+      font-weight: 450;
+    }
+
+    /* --- divider --- */
+    .divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d6d3d1 20%, #d6d3d1 80%, transparent);
+      margin: 0 0 1.75rem;
+    }
+
+    /* --- section --- */
+    .section {
+      margin-bottom: 1.75rem;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a8a29e;
+      margin-bottom: 0.625rem;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #44403c;
+    }
+    .bio .placeholder {
+      color: #d6d3d1;
+      font-style: italic;
+    }
+
+    /* --- tags --- */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      background: #f5f5f4;
+      color: #57534e;
+      border: 1px solid #e7e5e4;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .tag:hover {
+      background: #e7e5e4;
+      border-color: #d6d3d1;
+    }
+    .tag.placeholder {
+      color: #d6d3d1;
+      border-style: dashed;
+    }
+
+    /* --- contact --- */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.85rem;
+      color: #57534e;
+      transition: color 0.2s;
+    }
+    .contact-item:hover {
+      color: #292524;
+    }
+    .contact-item .icon {
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .contact-item .placeholder {
+      color: #d6d3d1;
+      font-style: italic;
+    }
+
+    /* --- social --- */
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding-top: 1rem;
+    }
+    .social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f5f5f4;
+      border: 1px solid #e7e5e4;
+      font-size: 1.1rem;
+      color: #78716c;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social a:hover {
+      background: #292524;
+      color: #fafaf9;
+      transform: translateY(-2px);
+    }
+    .social .placeholder-link {
+      border-style: dashed;
+      color: #d6d3d1;
+      cursor: default;
+    }
+    .social .placeholder-link:hover {
+      background: #f5f5f4;
+      color: #d6d3d1;
+      transform: none;
+    }
+
+    /* --- footer --- */
+    .footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #a8a29e;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-deco">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid"></div>
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  <div class="ring ring-3"></div>
+  <div class="noise"></div>
+</div>
+
+<style>
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+</style>
+
+<div class="card">
+  <!-- avatar -->
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <span class="avatar-placeholder">头像<br>(待添加)</span>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header>
+    <h1 class="name">你的名字</h1>
+    <p class="title">你的职位 / 标签</p>
+  </header>
+
+  <hr class="divider">
+
+  <!-- bio -->
+  <section class="section">
+    <p class="section-label">关于我</p>
+    <p class="bio">
+      <span class="placeholder">在这里写一段简短的个人介绍，说说你的背景、兴趣和专业方向。</span>
+    </p>
+  </section>
+
+  <!-- skills -->
+  <section class="section">
+    <p class="section-label">技能 / 领域</p>
+    <div class="tags">
+      <span class="tag placeholder">技能一</span>
+      <span class="tag placeholder">技能二</span>
+      <span class="tag placeholder">技能三</span>
+      <span class="tag placeholder">技能四</span>
+      <span class="tag placeholder">技能五</span>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="section">
+    <p class="section-label">联系方式</p>
+    <div class="contact-list">
+      <a class="contact-item" href="mailto:">
+        <span class="icon">✉</span>
+        <span class="placeholder">your@email.com</span>
+      </a>
+      <a class="contact-item" href="#">
+        <span class="icon"></span>
+        <span class="placeholder">所在城市</span>
+      </a>
+      <a class="contact-item" href="#">
+        <span class="icon"></span>
+        <span class="placeholder">GitHub / 博客 / 作品集链接</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- social -->
+  <div class="social">
+    <a href="#" class="placeholder-link" title="GitHub">GH</a>
+    <a href="#" class="placeholder-link" title="Twitter/X">X</a>
+    <a href="#" class="placeholder-link" title="LinkedIn">in</a>
+    <a href="#" class="placeholder-link" title="微信">微</a>
+    <a href="#" class="placeholder-link" title="博客">博</a>
+  </div>
+
+  <p class="footer">© 2026 · 保留所有权利</p>
+</div>
+
+</body>
+</html>

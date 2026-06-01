@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录 — 随笔书摘</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="light dark" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="48" height="48">
+          <defs>
+            <linearGradient id="loginIcon" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="9" fill="url(#loginIcon)"/>
+          <path d="M7 13c0-1.4 1.1-2.5 2.5-2.5H20v19H9.5c-1.4 0-2.5-1.1-2.5-2.5V13z" fill="#fff" opacity="0.95"/>
+          <path d="M20 10.5h10.5c1.4 0 2.5 1.1 2.5 2.5v14c0 1.4-1.1 2.5-2.5 2.5H20v-19z" fill="#e2e8f0" opacity="0.9"/>
+          <rect x="19.5" y="10.5" width="1.5" height="19" fill="#fff" rx="0.5"/>
+          <line x1="10" y1="16.5" x2="17" y2="16.5" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="10" y1="19.5" x2="16" y2="19.5" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="10" y1="22.5" x2="14" y2="22.5" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    <h1 class="login-title">随笔书摘</h1>
+    <p id="loginSub" class="login-sub">记录你的阅读时光</p>
+
+    <form id="loginForm" class="login-form">
+      <div class="login-field">
+        <input
+          id="usernameInput"
+          class="input login-input"
+          type="text"
+          placeholder="用户名"
+          autocomplete="username"
+          required
+        />
+      </div>
+      <div id="displayNameField" class="login-field" hidden>
+        <input
+          id="displayNameInput"
+          class="input login-input"
+          type="text"
+          placeholder="显示名称（选填）"
+          autocomplete="nickname"
+        />
+      </div>
+      <div class="login-field">
+        <input
+          id="passwordInput"
+          class="input login-input"
+          type="password"
+          placeholder="密码"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+      <div id="inviteCodeField" class="login-field" hidden>
+        <input
+          id="inviteCodeInput"
+          class="input login-input"
+          type="text"
+          placeholder="邀请码"
+          autocomplete="one-time-code"
+        />
+      </div>
+      <div id="loginError" class="login-error" hidden></div>
+      <button id="loginBtn" class="button login-btn" type="submit">登录</button>
+      <div class="login-toggle">
+        <span id="toggleHint">还未加入？</span>
+        <a href="#" id="toggleLink">立即注册</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="./app.js"></script>
+  <script>
+    // 如果已有 token 直接跳转
+    if (sessionStorage.getItem("auth_token")) {
+      window.location.replace("index.html");
+    }
+
+    let authMode = "login"; // 'login' | 'register'
+
+    function setMode(mode) {
+      authMode = mode;
+      const isRegister = authMode === "register";
+
+      document.getElementById("displayNameField").hidden = !isRegister;
+      document.getElementById("inviteCodeField").hidden = !isRegister;
+
+      document.getElementById("loginBtn").textContent = isRegister ? "注册" : "登录";
+      document.getElementById("loginSub").textContent = isRegister ? "使用邀请码加入" : "记录你的阅读时光";
+
+      document.getElementById("toggleHint").textContent = isRegister ? "已在这里？" : "还未加入？";
+      document.getElementById("toggleLink").textContent = isRegister ? "去登录" : "立即注册";
+
+      document.getElementById("loginError").hidden = true;
+    }
+
+    document.getElementById("toggleLink").addEventListener("click", (ev) => {
+      ev.preventDefault();
+      setMode(authMode === "login" ? "register" : "login");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (ev) => {
+      if (authMode === "register") return handleRegister(ev);
+      return handleLogin(ev);
+    });
+
+    setMode("login");
+  </script>
+</body>
+</html>

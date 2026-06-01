@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>随笔书摘</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="light dark" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ===== 顶栏 ===== -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="title">随笔书摘</h1>
+        <span id="itemCount" class="count-badge" hidden></span>
+      </div>
+      <div class="header-right">
+        <span id="userDisplay" class="user-badge" hidden></span>
+        <button class="button secondary" type="button" data-action="submit">+ 投稿</button>
+        <button id="inviteBtn" class="button secondary admin-btn" type="button" data-action="invites" hidden>邀请码</button>
+        <button class="button ghost" type="button" data-action="logout" title="退出登录">退出</button>
+      </div>
+    </header>
+
+    <!-- ===== 搜索 + 标签 ===== -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input id="searchInput" class="input search-input" type="search" placeholder="搜索书名、作者、内容…" />
+        <button id="searchClearBtn" class="search-clear" hidden aria-label="清除搜索">&times;</button>
+      </div>
+    </div>
+
+    <div id="tagBar" class="tag-bar" hidden>
+      <button class="tag-chip active" data-tag="">全部</button>
+    </div>
+
+    <!-- ===== 状态 ===== -->
+    <div id="statusLine" class="status-line" role="status" aria-live="polite" hidden></div>
+
+    <!-- ===== 加载中 ===== -->
+    <div id="loadingState" class="state-box" hidden>
+      <div class="spinner"></div>
+      <p>加载中…</p>
+    </div>
+
+    <!-- ===== 错误 ===== -->
+    <div id="errorState" class="state-box error-box" hidden>
+      <p id="errorMsg">出了点小问题</p>
+      <button class="button secondary" type="button" id="retryBtn">重试</button>
+    </div>
+
+    <!-- ===== 空状态 ===== -->
+    <div id="emptyState" class="state-box" hidden>
+      <p class="empty-icon">📝</p>
+      <p class="empty-title">还没有书摘</p>
+      <p class="muted">点右上角「+ 投稿」记录你的第一笔</p>
+    </div>
+
+    <!-- ===== 无搜索结果 ===== -->
+    <div id="noResultState" class="state-box" hidden>
+      <p class="empty-icon">🔍</p>
+      <p class="empty-title">没有找到匹配的书摘</p>
+      <p class="muted" id="noResultHint"></p>
+    </div>
+
+    <!-- ===== 卡片列表 ===== -->
+    <div id="listWrap" class="feed" hidden>
+      <div id="listBody" class="feed-body"></div>
+    </div>
+
+    <!-- ===== 分页 ===== -->
+    <div id="pagination" class="pagination" hidden>
+      <button id="prevPage" class="button secondary" type="button">← 上一页</button>
+      <span id="pageInfo" class="page-info"></span>
+      <button id="nextPage" class="button secondary" type="button">下一页 →</button>
+    </div>
+  </div>
+
+  <!-- ===== 投稿/编辑 模态框 ===== -->
+  <div id="formModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="投稿">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">投稿</h2>
+        <button class="modal-close" data-action="close-modal" aria-label="关闭">&times;</button>
+      </div>
+
+      <form id="submitForm" class="form">
+        <input id="editId" type="hidden" />
+
+        <div class="row">
+          <label class="field">
+            <span class="label">标题/备注</span>
+            <input id="titleInput" class="input" type="text" placeholder="例如：卡夫卡日记书摘" maxlength="80" />
+          </label>
+          <label class="field">
+            <span class="label">署名</span>
+            <input id="authorInput" class="input" type="text" placeholder="例如：greatwolf" maxlength="40" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="label">出处</span>
+          <input id="sourceInput" class="input" type="text" placeholder="例如：《献给阿尔吉侬的花束》" maxlength="120" />
+        </label>
+
+        <label class="field">
+          <span class="label">标签（逗号分隔）</span>
+          <input id="tagsInput" class="input" type="text" placeholder="例如：小说, 哲学, 摘抄" />
+        </label>
+
+        <label class="field">
+          <span class="label">上传 Word</span>
+          <input id="fileInput" class="input" type="file"
+            accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        </label>
+
+        <label class="field">
+          <span class="label">或直接输入文字（支持 Markdown）</span>
+          <textarea id="textInput" class="input textarea" placeholder="把书摘/随笔贴在这里…" rows="8"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <span id="formStatus" class="form-status"></span>
+          <div class="modal-actions-right">
+            <button class="button secondary" type="button" data-action="close-modal">取消</button>
+            <button id="submitBtn" class="button" type="submit">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== 删除确认 模态框 ===== -->
+  <div id="deleteModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="确认删除">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">确认删除</h2>
+        <button class="modal-close" data-action="close-delete" aria-label="关闭">&times;</button>
+      </div>
+      <p id="deleteHint" class="delete-hint"></p>
+      <div class="modal-actions">
+        <span id="deleteStatus" class="form-status"></span>
+        <div class="modal-actions-right">
+          <button class="button secondary" type="button" data-action="close-delete">取消</button>
+          <button id="confirmDeleteBtn" class="button danger" type="button">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 邀请码管理（管理员） ===== -->
+  <div id="inviteModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="邀请码管理">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">邀请码</h2>
+        <button class="modal-close" data-action="close-invite" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="modal-actions">
+        <span class="form-status" id="inviteStatus"></span>
+        <div class="modal-actions-right">
+          <button id="generateInviteBtn" class="button" type="button">生成邀请码</button>
+        </div>
+      </div>
+
+      <div id="newInviteBox" class="invite-code-box" hidden>
+        <div class="invite-code-title">新邀请码（点击复制发送给好友）</div>
+        <div id="newInviteCode" class="invite-code"></div>
+        <div id="newInviteExpire" class="invite-code-sub"></div>
+      </div>
+
+      <div class="invite-code-list" id="inviteList"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

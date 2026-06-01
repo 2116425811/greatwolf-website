@@ -1,0 +1,27 @@
+[Unit]
+Description=随笔书摘 API Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/lib/note/server
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=STORAGE_DIR=/var/lib/note/storage
+Environment=DB_PATH=/var/lib/note/data/notes.db
+# ⚠️ 部署前务必修改！
+# 首次启动会创建 admin 用户（用户名: admin），密码由此变量决定
+# 兼容旧版：ADMIN_PASSWORD 未设置时回退到 AUTH_PASSWORD
+Environment=ADMIN_PASSWORD=your-strong-password-here
+
+# 安全
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
